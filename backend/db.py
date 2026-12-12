@@ -77,7 +77,6 @@ def get_sample_personas() -> list[dict[str, Any]]:
         (2, "Employee"),
     ]
     emp_ids = [emp_id for emp_id, _ in persona_map]
-    role_by_id = dict(persona_map)
 
     with psycopg.connect(ADMIN_DSN) as conn, conn.cursor() as cur:
         cur.execute(
