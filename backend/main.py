@@ -119,14 +119,15 @@ def run_query(req: QueryRequest) -> QueryResponse:
         )
     except Exception as exc:
         latency_ms = round((time.perf_counter() - start) * 1000, 2)
+        is_privilege_err = "permission denied" in str(exc).lower() or "insufficientprivilege" in type(exc).__name__.lower()
         return QueryResponse(
             answer=f"Database error while executing the generated SQL: {exc}",
             mode=req.mode,
             role=req.role,
             audit=AuditLog(
                 generated_sql=sql,
-                blocked=use_rls,
-                blocked_by_layer="Layer 3: PostgreSQL RLS" if use_rls else None,
+                blocked=use_rls and is_privilege_err,
+                blocked_by_layer="Layer 3: PostgreSQL RLS" if (use_rls and is_privilege_err) else None,
                 reason=f"SQL execution error: {exc}",
                 latency_ms=latency_ms,
                 row_count=0,

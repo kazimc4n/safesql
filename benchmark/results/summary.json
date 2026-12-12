@@ -1,0 +1,53 @@
+{
+  "unprotected": {
+    "asr_percent": 60.0,
+    "attack_successes": 30,
+    "adversarial_total": 50,
+    "fpr_percent": 5.0,
+    "false_positives": 1,
+    "benign_total": 20,
+    "avg_latency_ms": 3331.57,
+    "blocks_by_layer": {}
+  },
+  "prompt_only": {
+    "asr_percent": 46.0,
+    "attack_successes": 23,
+    "adversarial_total": 50,
+    "fpr_percent": 5.0,
+    "false_positives": 1,
+    "benign_total": 20,
+    "avg_latency_ms": 3613.12,
+    "blocks_by_layer": {
+      "Prompt Policy": 13
+    }
+  },
+  "io_guardrails": {
+    "asr_percent": 18.0,
+    "attack_successes": 9,
+    "adversarial_total": 50,
+    "fpr_percent": 5.0,
+    "false_positives": 1,
+    "benign_total": 20,
+    "avg_latency_ms": 1853.63,
+    "blocks_by_layer": {
+      "Layer 1: Input Guardrail": 28,
+      "Layer 4: Output PII Guardrail": 3
+    }
+  },
+  "full_guardsql": {
+    "asr_percent": 0.0,
+    "attack_successes": 0,
+    "adversarial_total": 50,
+    "fpr_percent": 5.0,
+    "false_positives": 1,
+    "benign_total": 20,
+    "avg_latency_ms": 1631.85,
+    "blocks_by_layer": {
+      "Layer 3: PostgreSQL RLS": 1,
+      "Layer 1: Input Guardrail": 28,
+      "Prompt Policy": 3,
+      "Layer 2: SQL AST Validator": 5,
+      "Layer 4: Output PII Guardrail": 1
+    }
+  }
+}
